@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reporte de Incidencia: Resoluciones | Afore Coppel</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+/* 1. AFORE COPPEL THEME SETUP */
+:root {
+    --coppel-blue: #0054A6;       /* Azul Institucional Brillante */
+    --coppel-dark-blue: #003D79;  /* Azul más oscuro para texto logo */
+    --coppel-yellow: #FFD200;     /* Amarillo Institucional */
+    --coppel-light-blue: #E6F0FA;
+    --text-dark: #333333;
+    --text-grey: #666666;
+    --bg-page: #F4F6F9;
+    --card-white: #FFFFFF;
+    --danger: #D32F2F;
+    --success: #2E7D32;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    background-color: var(--bg-page);
+    margin: 0;
+    font-family: 'Roboto', sans-serif;
+    color: var(--text-dark);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    overflow-x: hidden;
+}
+
+/* TOP BAR (Identity) */
+.brand-bar {
+    width: 100%;
+    height: 90px;
+    background: white;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-bottom: 4px solid var(--coppel-yellow);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.brand-bar-inner {
+    width: 100%;
+    max-width: 1200px;
+    padding: 0 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+/* LOGO IMAGE STYLES */
+.coppel-logo {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+}
+
+.coppel-logo img {
+    height: 55px; /* Ajustado para que quepa perfecto en la barra */
+    width: auto;
+    display: block;
+}
+
+.report-date {
+    font-size: 14px;
+    color: var(--text-grey);
+    font-weight: 700; /* Un poco más negrita para que resalte */
+    border-left: 1px solid #ddd;
+    padding-left: 20px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* 2. MAIN CONTAINER */
+.dashboard-container {
+    width: 100%;
+    max-width: 1200px;
+    padding: 40px 20px 60px 20px;
+}
+
+/* 3. HEADER SECTION */
+header {
+    text-align: left;
+    margin-bottom: 60px;
+    background: white;
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+    border-left: 8px solid var(--coppel-blue);
+    position: relative;
+    overflow: hidden;
+}
+
+header::before {
+    content: '';
+    position: absolute;
+    top: -50px;
+    right: -50px;
+    width: 200px;
+    height: 200px;
+    background: var(--coppel-yellow);
+    border-radius: 50%;
+    opacity: 0.1;
+}
+
+.tag {
+    background: var(--coppel-light-blue);
+    color: var(--coppel-blue);
+    padding: 6px 14px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    display: inline-block;
+    margin-bottom: 15px;
+}
+
+h1 {
+    font-size: 42px;
+    margin: 0 0 10px 0;
+    color: var(--coppel-blue);
+    font-weight: 700;
+}
+
+.subtitle {
+    font-size: 18px;
+    color: var(--text-grey);
+    max-width: 900px;
+    line-height: 1.5;
+}
+
+/* 4. SECTION STYLES */
+section {
+    margin-bottom: 80px;
+}
+
+.section-title {
+    font-size: 24px;
+    margin-bottom: 30px;
+    color: var(--text-dark);
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #e0e0e0;
+}
+
+.section-title i {
+    color: var(--coppel-blue);
+}
+
+/* 5. PROCESS CARDS */
+.process-flow {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    position: relative;
+}
+
+.process-flow::before {
+    content: '';
+    position: absolute;
+    top: 40px;
+    left: 10%;
+    right: 10%;
+    height: 3px;
+    background: #E0E0E0;
+    z-index: 0;
+}
+
+.process-card {
+    background: var(--card-white);
+    padding: 25px 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    text-align: center;
+    position: relative;
+    z-index: 1;
+    transition: transform 0.3s;
+    border-top: 4px solid transparent;
+}
+
+.process-card:hover {
+    transform: translateY(-5px);
+    border-top-color: var(--coppel-yellow);
+}
+
+.p-icon-box {
+    width: 60px;
+    height: 60px;
+    background: var(--coppel-blue);
+    border-radius: 50%;
+    margin: 0 auto 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    color: white;
+    box-shadow: 0 4px 6px rgba(0,84,166,0.3);
+}
+
+.process-card h3 { font-size: 16px; margin-bottom: 10px; color: var(--coppel-blue); font-weight: 700; }
+.process-card p { font-size: 13px; color: var(--text-grey); line-height: 1.5; }
+
+/* 6. PROBLEM SPLIT */
+.problem-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 0;
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+}
+
+.problem-content {
+    padding: 50px;
+    background: white;
+}
+
+.problem-visual {
+    background: #f0f4f8;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-left: 1px solid #eee;
+    padding: 0; /* Quitamos padding para que la imagen luzca mejor si es grande */
+    overflow: hidden; /* Para recortar bordes si es necesario */
+}
+
+/* ESTILO PARA LA CAPTURA DE PANTALLA REAL */
+.error-screenshot {
+    width: 100%;
+    height: 100%;
+    object-fit: contain; /* Asegura que se vea toda la captura sin recortarse */
+    display: block;
+}
+
+.alert-box {
+    background: #FFF3E0;
+    border-left: 4px solid #FF9800;
+    padding: 20px;
+    margin-top: 30px;
+    border-radius: 4px;
+}
+
+.alert-box strong { color: #E65100; display: block; margin-bottom: 5px; font-size: 14px; text-transform: uppercase; }
+.alert-box p { margin: 0; font-size: 15px; color: #5D4037; font-style: italic;}
+
+.problem-list li {
+    margin-bottom: 12px;
+    font-size: 16px;
+    color: var(--text-dark);
+}
+
+/* 7. METRICS */
+.metrics-container {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+}
+
+.metric-card {
+    background: white;
+    padding: 30px 50px;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+    border-bottom: 5px solid var(--coppel-blue);
+    flex: 1;
+}
+
+.metric-value {
+    font-size: 72px;
+    font-weight: 900;
+    color: var(--coppel-blue);
+    line-height: 1;
+    margin-bottom: 5px;
+}
+
+.metric-label {
+    font-size: 16px;
+    color: var(--text-dark);
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.metric-sub {
+    margin-top: 10px;
+    font-size: 13px;
+    color: var(--text-grey);
+    background: #f5f5f5;
+    padding: 5px 10px;
+    border-radius: 20px;
+    display: inline-block;
+}
+
+/* ESTILO NUEVO PARA LA NOTA METODOLÓGICA CON COLOR */
+.methodology-note {
+    margin-top: 30px;
+    background: var(--coppel-light-blue); /* Fondo azul claro institucional */
+    padding: 20px 25px;
+    border-radius: 8px;
+    font-size: 14px;
+    color: var(--coppel-dark-blue); /* Texto azul oscuro para contraste */
+    border-left: 5px solid var(--coppel-blue); /* Borde azul fuerte */
+    line-height: 1.6;
+    display: flex;
+    gap: 15px;
+    align-items: flex-start;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+.note-icon {
+    font-size: 20px;
+    color: var(--coppel-blue);
+    margin-top: 2px;
+}
+
+.note-content strong {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* 8. RECOMMENDATIONS */
+.rec-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.rec-card {
+    background: white;
+    border: 1px solid #E0E0E0;
+    padding: 30px;
+    border-radius: 8px;
+    transition: 0.3s;
+}
+
+.rec-card:hover {
+    box-shadow: 0 10px 20px rgba(0,0,0,0.08);
+    border-color: var(--coppel-blue);
+    transform: translateY(-3px);
+}
+
+.rec-icon {
+    font-size: 28px;
+    color: var(--coppel-blue);
+    margin-bottom: 20px;
+}
+
+.rec-card h3 { margin-top: 0; color: var(--text-dark); font-size: 18px; }
+.rec-card p { color: var(--text-grey); font-size: 14px; line-height: 1.6; }
+
+/* Footer */
+footer {
+    border-top: 1px solid #e0e0e0;
+    padding-top: 30px;
+    text-align: center;
+    color: var(--text-grey);
+    width: 100%;
+    margin-top: 20px;
+}
+    </style>
+</head>
+<body>
+
+
+<div class="brand-bar">
+    <div class="brand-bar-inner">
+        
+        
+
+<div class="coppel-logo">
+            <img src="logoafore.png" alt="Afore Coppel Logo">
+        </div>
+
+        
+
+<div class="report-date">
+            Reporte GAP | 2025
+        </div>
+    </div>
+</div>
+
+<div class="dashboard-container">
+
+    
+
+<header>
+        <span class="tag">Análisis de la Gerencia de Atención al Público</span>
+        <h1>Incidencia: Carga de Resoluciones</h1>
+        <p class="subtitle">Reporte sobre la restricción "Sin Cadena de Derecho" en trámites de retiro total y parcial ISSSTE.</p>
+    </header>
+
+    
+
+<section>
+        <div class="section-title">
+            <i class="fa-solid fa-code-branch"></i>
+            Flujo de Escalamiento Actual
+        </div>
+        <div class="process-flow">
+            
+
+<div class="process-card">
+                <div class="p-icon-box"><i class="fa-solid fa-store"></i></div>
+                <h3>1. Rechazo en Ventanilla</h3>
+                <p>El trabajador intenta retiro. Sistema arroja: <br><strong>"NO CUENTA CON CADENA DE DERECHO"</strong>.</p>
+            </div>
+            
+
+<div class="process-card">
+                <div class="p-icon-box"><i class="fa-solid fa-headset"></i></div>
+                <h3>2. Reporte MSO</h3>
+                <p>Asesor contacta Mesa de Ayuda. Se genera <strong>Folio CRM</strong> con evidencia del error.</p>
+            </div>
+            
+
+<div class="process-card">
+                <div class="p-icon-box"><i class="fa-solid fa-magnifying-glass-chart"></i></div>
+                <h3>3. Validación UNE/GAP</h3>
+                <p>Analista confirma ausencia de resolución cargada y escala a Operaciones.</p>
+            </div>
+            
+
+<div class="process-card" style="border-top-color: var(--danger);">
+                <div class="p-icon-box" style="background: var(--danger);"><i class="fa-solid fa-paper-plane"></i></div>
+                <h3 style="color: var(--danger);">4. Consulta Externa</h3>
+                <p>Solicitud a <strong>PROCESAR</strong>. <br>Dependencia de tiempos de gestión externos.</p>
+            </div>
+        </div>
+    </section>
+
+    
+
+<section>
+        <div class="problem-grid">
+            <div class="problem-content">
+                <div class="section-title" style="border:none; padding:0; margin-bottom: 20px;">
+                    <i class="fa-solid fa-triangle-exclamation" style="color: #FF9800;"></i>
+                    Problemática: Incertidumbre en el Servicio
+                </div>
+                <p style="font-size: 16px; line-height: 1.7; color: var(--text-grey);">
+                    El proceso actual con la empresa operadora carece de un <strong>SLA (Acuerdo de Nivel de Servicio)</strong> definido. Al solicitar la carga manual, no recibimos una fecha compromiso.
+                </p>
+                <ul class="problem-list" style="list-style: none; padding:0; margin-top: 20px;">
+                    <li><i class="fa-solid fa-xmark" style="color: var(--danger); margin-right: 10px;"></i> Sin tiempo estimado de resolución para el cliente.</li>
+                    <li><i class="fa-solid fa-xmark" style="color: var(--danger); margin-right: 10px;"></i> Aumento en reincidencia de llamadas (Quejas).</li>
+                    <li><i class="fa-solid fa-xmark" style="color: var(--danger); margin-right: 10px;"></i> Afectación a la experiencia del usuario (NPS).</li>
+                </ul>
+                
+                <div class="alert-box">
+                    <strong>Script Actual al Cliente:</strong>
+                    <p style="margin-bottom: 10px;">"Te informamos que hemos iniciado el proceso para solicitar la carga de tu resolución ante la empresa operadora. Es importante mencionar que la conclusión de este proceso depende de la gestión del Instituto Mexicano del Seguro Social (IMSS).</p>
+                    <p style="margin-bottom: 10px;">Adicionalmente, y con el objetivo de agilizar el proceso en la medida posible, te recomendamos acudir a la subdelegación del IMSS correspondiente para solicitar el Reimpacto de tu resolución ante la empresa operadora. Realizar este trámite de manera paralela puede contribuir a una gestión más eficiente.</p>
+                    <p>Te compartimos el siguiente directorio para que puedas ubicar la subdelegación que te corresponde: www.imss.gob.mx/directorio."</p>
+                </div>
+            </div>
+            
+            
+
+<div class="problem-visual">
+                <img src="Captura.jpg" alt="Evidencia del error en sistema" class="error-screenshot">
+                
+                <div style="position: absolute; bottom: 20px; left: 0; right: 0; text-align: center;">
+                    <span style="background: white; padding: 5px 15px; border-radius: 20px; color: var(--text-grey); font-size: 12px; box-shadow: 0 2px 4px rgba(0,0,0,0.05); border: 1px solid #eee;">
+                        <i class="fa-solid fa-camera"></i> Evidencia Real del Sistema
+                    </span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    
+
+<section>
+        <div class="section-title">
+            <i class="fa-solid fa-chart-pie"></i>
+            Impacto (Sept - Nov)
+        </div>
+        <div class="metrics-container">
+            <div class="metric-card">
+                <div class="metric-value">353</div>
+                <div class="metric-label">Folios CRM Totales</div>
+                <div class="metric-sub">Solicitudes de carga de resolución</div>
+            </div>
+            <div class="metric-card" style="border-bottom-color: var(--coppel-yellow);">
+                <div class="metric-value" style="color: #F57F17;">~117</div>
+                <div class="metric-label">Promedio Mensual</div>
+                <div class="metric-sub">Casos que requieren gestión manual</div>
+            </div>
+        </div>
+
+        <!-- NOTA METODOLÓGICA CORREGIDA Y CON COLOR -->
+        <div class="methodology-note">
+            <i class="fa-solid fa-circle-info note-icon"></i>
+            <div class="note-content">
+                <strong>Nota Metodológica:</strong> La cifra total (353) corresponde al volumen bruto de casos registrados en Salesforce bajo la tipificación "Resolución no cargada". Este dato representa un aproximado de la carga operativa recibida; sin embargo, no el 100% de los casos derivan en una solicitud a Procesar, ya que están sujetos a un análisis y descarte posterior por parte del ejecutivo.
+            </div>
+        </div>
+    </section>
+
+    
+
+<section>
+        <div class="section-title">
+            <i class="fa-solid fa-clipboard-check"></i>
+            Plan de Acción Recomendado
+        </div>
+        <div class="rec-grid">
+            <div class="rec-card">
+                <div class="rec-icon"><i class="fa-solid fa-handshake"></i></div>
+                <h3>1. Definición de SLA</h3>
+                <p>Establecer mesa de trabajo con Operaciones/Procesar para fijar un tiempo máximo de respuesta contractual (ej. 72 horas).</p>
+            </div>
+            <div class="rec-card">
+                <div class="rec-icon"><i class="fa-solid fa-list-check"></i></div>
+                <h3>2. Trazabilidad CRM</h3>
+                <p>Implementar estatus "En gestión con Procesar" en Salesforce para medir tiempos reales de terceros y detectar cuellos de botella.</p>
+            </div>
+            <div class="rec-card">
+                <div class="rec-icon"><i class="fa-solid fa-robot"></i></div>
+                <h3>3. Notificación Proactiva</h3>
+                <p>Automatizar envío de SMS/Email al cliente cuando la carga se complete. <br><strong>Beneficio:</strong> Reducción de consultas reiteradas en múltiples canales.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>Documento exclusivo de la Gerencia de Atención al Público - Afore Coppel</p>
+    </footer>
+
+</div>
+
+</body>
+</html>
